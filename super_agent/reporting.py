@@ -1,15 +1,23 @@
 import os
+import shutil
 import datetime
 
 def generate_dual_reports(swing_results, intraday_results, output_dir):
     """
     Generates two separate HTML reports: Swing and Intraday.
+    Also creates index.html as the primary entry point for GitHub Pages.
     """
     swing_path = os.path.join(output_dir, "super_agent_swing.html")
     intraday_path = os.path.join(output_dir, "super_agent_intraday.html")
+    index_path = os.path.join(output_dir, "index.html")
     
     _generate_single_report(swing_results, swing_path, "Swing Trading")
     _generate_single_report(intraday_results, intraday_path, "Intraday Trading")
+    
+    try:
+        shutil.copy(swing_path, index_path)
+    except Exception:
+        pass
     
     return swing_path, intraday_path
 
